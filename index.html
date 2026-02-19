@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINAL RAW FETCH | @Eshucording</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #000; color: #0f0; font-family: monospace; padding: 20px; }
+        .terminal { border: 1px solid #0f0; padding: 15px; background: #050505; }
+        #output { background: #111; padding: 10px; border: 1px solid #003300; margin-top: 15px; white-space: pre-wrap; font-size: 11px; color: #0f0; min-height: 100px; }
+    </style>
+</head>
+<body>
+
+    <div class="max-w-xl mx-auto">
+        <div class="text-center mb-6">
+            <img src="IMG_20250827_151209_476.jpg" class="w-20 h-20 rounded-full border border-green-500 mx-auto">
+            <h1 class="text-xl mt-2 font-bold uppercase">System Mainframe</h1>
+            <p class="text-xs text-gray-500">ADMIN: @ESHUCORDING</p>
+        </div>
+
+        <div class="terminal">
+            <input type="number" id="num" placeholder="ENTER MOBILE NUMBER" class="w-full bg-black border border-green-500 p-3 mb-4 text-green-500 text-center">
+            <button onclick="getRawData()" class="w-full bg-green-500 text-black font-bold p-3 hover:bg-green-400">EXECUTE SEARCH</button>
+            
+            <div class="flex justify-between mt-4 text-[10px]">
+                <a href="https://t.me/Eshucording">CONTACT ADMIN</a>
+                <a href="https://t.me/+A2l5QWv4U442NTg1" class="text-blue-400">JOIN CHANNEL</a>
+            </div>
+        </div>
+
+        <div id="status" class="mt-4 text-xs text-yellow-500">STATUS: WAITING...</div>
+        <div id="output">SYSTEM RESULTS WILL APPEAR HERE...</div>
+    </div>
+
+    <script>
+        async function getRawData() {
+            const num = document.getElementById('num').value;
+            const output = document.getElementById('output');
+            const status = document.getElementById('status');
+            
+            if (!num) return alert("Enter a number!");
+
+            status.innerText = "STATUS: BYPASSING SECURITY...";
+            output.innerText = "FETCHING RAW DATA...";
+
+            const url = `https://akash-number-info-api.vercel.app/api/number?num=${num}&key=AKASH_PAID3MONTH`;
+            
+            // GATEWAY 1: Direct Fetch (Works on some Mobile Data networks)
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                output.innerText = JSON.stringify(data, null, 2);
+                status.innerText = "STATUS: SUCCESS (GATEWAY 1)";
+                return;
+            } catch (e) {
+                console.log("Direct fetch blocked, trying Gateway 2...");
+            }
+
+            // GATEWAY 2: AllOrigins Proxy
+            try {
+                status.innerText = "STATUS: TRYING GATEWAY 2...";
+                const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+                const json = await res.json();
+                output.innerText = json.contents;
+                status.innerText = "STATUS: SUCCESS (GATEWAY 2)";
+            } catch (e) {
+                status.innerText = "STATUS: FAILED. ALL GATEWAYS BLOCKED.";
+                output.innerText = "CRITICAL ERROR: Connection Refused. Please turn on a VPN or change network.";
+            }
+        }
+    </script>
+</body>
+</html>
